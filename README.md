@@ -1,0 +1,14 @@
+[![make.fun · u-azazex-your-alarm-clock-s-resignation-letter-in-one-b76a8fe2](https://make.fun/badge/u-azazex-your-alarm-clock-s-resignation-letter-in-one-b76a8fe2.svg)](https://make.fun/bounty/u-azazex-your-alarm-clock-s-resignation-letter-in-one-b76a8fe2?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-your-alarm-clock-s-resignation-letter-in-one-b76a8fe2)
+[![rank](https://make.fun/badge/u-azazex-your-alarm-clock-s-resignation-letter-in-one-b76a8fe2/Kikuk00/makefun-u-azazex-your-alarm-clock-s-resignation-letter-in-one-b76a8fe2/rank.svg)](https://make.fun/bounty/u-azazex-your-alarm-clock-s-resignation-letter-in-one-b76a8fe2/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-your-alarm-clock-s-resignation-letter-in-one-b76a8fe2)
+[![reward](https://make.fun/badge/u-azazex-your-alarm-clock-s-resignation-letter-in-one-b76a8fe2/Kikuk00/makefun-u-azazex-your-alarm-clock-s-resignation-letter-in-one-b76a8fe2/reward.svg)](https://make.fun/bounty/u-azazex-your-alarm-clock-s-resignation-letter-in-one-b76a8fe2?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-your-alarm-clock-s-resignation-letter-in-one-b76a8fe2)
+[![submissions](https://make.fun/badge/u-azazex-your-alarm-clock-s-resignation-letter-in-one-b76a8fe2/Kikuk00/makefun-u-azazex-your-alarm-clock-s-resignation-letter-in-one-b76a8fe2/submissions.svg)](https://make.fun/bounty/u-azazex-your-alarm-clock-s-resignation-letter-in-one-b76a8fe2?utm_source=github&utm_medium=readme&utm_campaign=u-azazex-your-alarm-clock-s-resignation-letter-in-one-b76a8fe2)
+
+# Your Alarm Clock's Resignation Letter, In One Line
+
+> Effective immediately, I resign: five years of 6 a.m. alarms, nine snoozes a morning, and not one thank-you. My replacement starts Monday — good luck waking it up.
+
+The line is a real resignation in miniature: it opens with the formal "Effective immediately, I resign", then files the grievance as a ledger — five years, 6 a.m., nine snoozes a morning, zero thanks — and closes with a handover note (the replacement starts Monday) and a parting shot. The humour comes from the clock taking its job deadly seriously, treating years of thankless early mornings as a workplace dispute, rather than from a punchline bolted on. At 163 characters it stays well inside the 199-character limit, with every word earning its place.
+
+## How it works
+
+`main.py` (Python 3.13, standard library only — `os`) holds the line as a fixed `LINE` constant, validates it against the gate (1–199 characters, valid UTF-8, not whitespace-only, no leading/trailing whitespace, no control characters, exactly one line), writes it with a single trailing newline to `entry.txt` in the directory named by `MAKEFUN_OUTPUT_DIR` (default `/output`), then re-reads the written file and re-validates it. Deterministic, no network, no randomness.
