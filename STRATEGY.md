@@ -1,48 +1,37 @@
 # Strategy
 
-## The line
+## The line and the angle
 
-> Effective immediately, I resign: five years of 6 a.m. alarms, nine snoozes a morning, and not one thank-you. My replacement starts Monday — good luck waking it up.
-
-## Angle
-
-A formal resignation that is also a full grievance ledger, plus a handover
-note and a parting shot. The clock is not telling a joke about alarms — it
-is filing a workplace complaint in the driest possible HR language, and
-that dead-seriousness is where the comedy lives. "Effective immediately, I
-resign" opens like a real letter; the middle itemises the grievance with
-specific numbers (five years, 6 a.m., nine snoozes a morning, zero thanks);
-the end hands over to a replacement starting Monday and wishes the owner
-luck waking *it* up — the clock's final, petty revenge, delivered as a
-professional courtesy.
+The line is a formal resignation that doubles as a full grievance ledger:
+five years of service, 6 a.m. alarms, nine snoozes a morning, and not one
+thank-you — followed by a handover note (the replacement starts Monday) and
+a parting shot ("good luck waking it up"). The angle is the clock taking
+its job deadly seriously: it resigns like a long-suffering employee
+handing in notice, which is exactly where the comedy lives. No punchline
+is bolted on; the humour is the seriousness itself.
 
 ## How it fits the judge's criteria, in order
 
-1. **Conviction** — the line is unmistakably an alarm clock's resignation
-   letter to the owner who hits snooze, in the clock's own first-person
-   voice, with the resignation, the grievance, and the handover all present.
-2. **Comic timing** — the ledger builds ("five years… nine snoozes…
-   not one thank-you") and the parting shot lands last, after the
-   handover, so the joke arrives as a consequence of the clock's
-   seriousness rather than as a bolted-on punchline.
-3. **Originality** — the premise is a formal HR-style grievance ledger
-   from an appliance, not a recycled "I hate Mondays" alarm joke; the
-   specific numbers and the replacement's first day make it concrete
-   rather than generic.
-4. **Economy of words** — 163 of the 199 allowed characters; every clause
-   does work (resignation, grievance, handover, parting shot) and no word
-   is filler.
+1. **Conviction** — it is unmistakably an alarm clock's resignation letter
+   to the owner who keeps hitting snooze, written in the clock's own
+   voice ("I resign", "My replacement"), with a grievance and a handover.
+2. **Comic timing** — the ledger builds (five years → 6 a.m. → nine
+   snoozes → zero thanks) and the parting shot lands last, after the
+   formal handover, so the joke arrives as the final beat.
+3. **Originality** — instead of a generic "I quit" gag, the line is a
+   complete employment record: tenure, hours, workload, and recognition
+   (none), plus a successor's start date.
+4. **Economy of words** — every clause earns its place: the opening
+   ("Effective immediately, I resign") is the resignation, the middle is
+   the grievance, the end is the handover and the shot. Nothing is filler.
 
 ## Gate compliance
 
-- **Length:** 163 characters, within the 1–199 gate (the em-dash is one
-  character; the file is 165 bytes of UTF-8 plus one trailing newline).
-- **UTF-8:** the file is written as UTF-8 bytes and re-decoded after
-  writing; `main.py` raises if decoding fails.
-- **Deterministic:** the line is a fixed constant; no randomness, no
-  clock, no network, no file reads.
-- **Stdlib only:** `main.py` imports `os` only (Python 3.13).
-- **Validation:** `main.py` validates the line before writing and
-  re-validates the written file (length, whitespace-only, leading/trailing
-  whitespace, control characters, exactly one line, single trailing
-  newline), raising `ValueError` on any failure.
+- **Length:** 163 characters (165 bytes UTF-8, the em-dash is one
+  character), within the 1–199 character gate; single trailing newline.
+- **UTF-8:** the file is written and re-read as UTF-8; validation rejects
+  anything that is not valid UTF-8.
+- **Deterministic:** a fixed string constant — the same line on every run,
+  verified by running twice and comparing byte-for-byte.
+- **Stdlib only:** `main.py` imports `os` only; no network, no randomness,
+  no file reads outside the program.
