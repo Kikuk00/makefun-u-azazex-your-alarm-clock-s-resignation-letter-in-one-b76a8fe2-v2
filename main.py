@@ -1,14 +1,11 @@
 """Your Alarm Clock's Resignation Letter, In One Line.
 
-Writes a single fixed line -- an alarm clock's formal resignation letter --
-to ``entry.txt`` inside the output directory named by the
-``MAKEFUN_OUTPUT_DIR`` environment variable (falling back to ``/output``).
+Writes a single fixed line -- an alarm clock's resignation letter --
+to ``entry.txt`` inside the output directory given by the
+``MAKEFUN_OUTPUT_DIR`` environment variable (default ``/output``).
 
-The program is fully deterministic: no network, no randomness, no file
-reads, no clock. The line is a constant baked into this file.
-
-Gate (see the competition rules): the written file must be UTF-8 text of
-1 to 199 characters, not only whitespace.
+Python 3.13, standard library only. No network, no randomness, no file
+reads outside this program. Deterministic: the same line every run.
 """
 
 import os
@@ -19,40 +16,54 @@ LINE = (
     "My replacement starts Monday \u2014 good luck waking it up."
 )
 
+MAX_CHARS = 199
+
 
 def validate(text: str) -> None:
-    """Raise ValueError unless *text* satisfies the competition gate."""
-    if not 1 <= len(text) <= 199:
+    """Check *text* against the competition gate.
+
+    The gate requires UTF-8 text of 1 to 199 characters, not only
+    whitespace, exactly one line, with no leading or trailing
+    whitespace except the single trailing newline. Characters are
+    counted as Unicode code points, not bytes: the em-dash in the
+    line is one character (three bytes in UTF-8).
+    """
+    if not 1 <= len(text) <= MAX_CHARS:
         raise ValueError(
-            f"line must be 1-199 characters, got {len(text)}"
+            f"line must be 1-{MAX_CHARS} characters, got {len(text)}"
         )
-    if not text.strip():
+    if text.strip() == "":
         raise ValueError("line must not be only whitespace")
-    if text != text.strip():
-        raise ValueError("line must not have leading or trailing whitespace")
-    if "\n" in text or "\r" in text:
-        raise ValueError("line must be exactly one line")
-    for ch in text:
-        if ord(ch) < 0x20 and ch != "\n":
-            raise ValueError(f"control character U+{ord(ch):04X} not allowed")
+    if text != text.strip() + "\n":
+        raise ValueError(
+            "line must have no leading/trailing whitespace except "
+            "the single trailing newline"
+        )
+    if text.count("\n") != 1 or not text.endswith("\n"):
+        raise ValueError("line must be exactly one line ending in a newline")
+    for char in text:
+        if char != "\n" and ord(char) < 0x20:
+            raise ValueError(f"control character U+{ord(char):04X} not allowed")
+    text.encode("utf-8")  # raises UnicodeEncodeError if not valid UTF-8
 
 
 def main() -> None:
-    validate(LINE)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    payload = (LINE + "\n").encode("utf-8")
-    with open(path, "wb") as fh:
-        fh.write(payload)
-    # Re-read the written file and re-validate it, exactly as the gate sees it.
-    with open(path, "rb") as fh:
-        raw = fh.read()
-    assert raw == payload, "written bytes differ from the validated payload"
-    text = raw.decode("utf-8")  # raises UnicodeDecodeError if not valid UTF-8
-    if not text.endswith("\n") or text.count("\n") != 1:
-        raise ValueError("entry.txt must end with exactly one trailing newline")
-    validate(text[:-1])
+    """Write the resignation line to entry.txt and re-validate it."""
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(output_dir, exist_ok=True)
+
+    content = LINE + "\n"
+    validate(content)
+
+    path = os.path.join(output_dir, "entry.txt")
+    with open(path, "wb") as handle:
+        handle.write(content.encode("utf-8"))
+
+    with open(path, "rb") as handle:
+        written = handle.read().decode("utf-8")
+    validate(written)
+    if written != content:
+        raise ValueError("re-read entry.txt does not match the line")
 
 
 if __name__ == "__main__":
